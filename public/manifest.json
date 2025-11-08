@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Conversation Saver",
+  "version": "1.0.0",
+  "description": "Save ChatGPT and Gemini conversations for later viewing",
+  "permissions": [
+    "storage",
+    "tabs",
+    "sidePanel",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://chat.openai.com/*",
+    "*://gemini.google.com/*",
+    "*://linkedin.com/*",
+    "*://*.linkedin.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://chatgpt.com/*", "*://chat.openai.com/*"],
+      "js": ["content-chatgpt.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["content-gemini.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://linkedin.com/*", "*://*.linkedin.com/*"],
+      "js": ["content-linkedin.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-universal.js"],
+      "run_at": "document_idle",
+      "exclude_matches": ["*://chatgpt.com/*", "*://chat.openai.com/*", "*://gemini.google.com/*", "*://linkedin.com/*", "*://*.linkedin.com/*"]
+    }
+  ],
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "action": {
+    "default_title": "Open Conversation Saver"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
